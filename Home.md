@@ -31,9 +31,9 @@
 -   [Setup reverse proxy](#setup-reverse-proxy)
 -   [Recommended development
     environment](#recommended-development-environment)
-    -   [Setup SSH Keys](#sec:SetupSShKeys)
-    -   [Setup and install Vs Code](#sec:SetupVsCode)
-    -   [Direct connection to device](direct-connection-to-device)
+    -   [Setup SSH Keys](#setup-ssh-keys)
+    -   [Setup and install Vs Code](#setup-and-install-vs-code)
+    -   [Direct connection to device](#direct-connection-to-device)
     -   [Connection via proxy](#connection-via-proxy)
 
 # Introduction
