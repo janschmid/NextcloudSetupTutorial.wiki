@@ -33,7 +33,7 @@
     environment](#recommended-development-environment)
     -   [Setup SSH Keys](#sec:SetupSShKeys)
     -   [Setup and install Vs Code](#sec:SetupVsCode)
-    -   [Direct connection to device](#direct-connection-to-device)
+    -   [Direct connection to device](direct-connection-to-device)
     -   [Connection via proxy](#connection-via-proxy)
 
 # Introduction
@@ -46,8 +46,7 @@ follow this guide, no previous knowledge is required, but it will be
 helpful. This tutorial will guide you from flashing your SBC until your
 Nextcloud server is ready to use, with an encrypted communication and
 accessible from everywhere in the world with a public URL. The last
-section [10.2](#sec:SetupVsCode){reference-type="ref"
-reference="sec:SetupVsCode"} describes my personal preferred SSH setup,
+section [Setup and install Vs Code](#sec:SetupVsCode) describes my personal preferred SSH setup,
 which makes it easy to quickly access and maintain the devices.
 
 # Required hardware
@@ -116,7 +115,7 @@ After the download succeeded, open Balena Etcher, select the Image and
 double-check your selected device, see the image below. Be careful, all
 data will be deleted on the device.
 
-![Balena flash SD card](images/BalenaEtcherFlash.png)
+![alt text](https://raw.githubusercontent.com/janschmid/NextcloudSetupTutorial/master/doc/images/BalenaEtcherFlash.png "Balena flash SD card")
 
 ## Enable SSH
 
@@ -141,9 +140,7 @@ without the file extension \".txt\". If the boot partition is not
 mounted, try to unplug and plug your SD card. If you can't see the file
 unselect \"Hide extensions for known file types\", see the figure below.
 
-![Add file \".ssh\" in boot
-partition](images/WindowsAddSSHFile.png){#fig:WindowsAddSSHFile
-width="0.7\\linewidth"}
+![alt text](https://raw.githubusercontent.com/janschmid/NextcloudSetupTutorial/master/doc/images/WindowsAddSSHFile.PNG)
 
 ## SSH
 
@@ -178,8 +175,7 @@ Change your password with:
 
 ### Recommended: setup ssh key
 
-See section[10.1](#sec:SetupSShKeys){reference-type="ref"
-reference="sec:SetupSShKeys"}
+See section [Setup SSH Keys](#sec:SetupSShKeys)
 
 # Setup proxy
 
@@ -190,7 +186,7 @@ skip this section and have a look
 [here](https://help.dyn.com/remote-access/getting-started-with-remote-access/).
 The basic setup is described in following figure:
 
-![image](images/ProjectOverviewOvpn.png)
+![alt text](https://raw.githubusercontent.com/janschmid/NextcloudSetupTutorial/master/doc/images/ProjectOverviewOvpn.png)
 
 Because the virtual machine of Ms Azure has a static port, this port can
 be used to access our SBC. The SBC establishes a connection to Ms Azure
@@ -245,7 +241,7 @@ Go back to \"All resources\" -\> Virtual machine -\> Networking -\>
 Inbound port rules -\> Add inbound port rules Set the settings as shown
 in the figure:
 
-![image](images/PiVPNInboundRule.png)
+![image](https://raw.githubusercontent.com/janschmid/NextcloudSetupTutorial/master/doc/images/PiVPNInboundRule.PNG)
 
 # Setup a dynamic dns
 
@@ -255,17 +251,14 @@ create a free account at a dynamic dns provider, for example
 domain and set the IP address from your Azure server. Since Azure
 provides a static IP address, no further steps are required.
 
-![image](images/NoIpSetHostname.png)
+![image](https://raw.githubusercontent.com/janschmid/NextcloudSetupTutorial/master/doc/images/NoIPSetHostname.PNG)
 
 # Setup OpenVPN
 
 ## Server
 
-Before you continue, I recommend to follow section
-[10.1](#sec:SetupSShKeys){reference-type="ref"
-reference="sec:SetupSShKeys"} and
-[10.2](#sec:SetupVsCode){reference-type="ref"
-reference="sec:SetupVsCode"}, until \"RaspberryPiOverAzure\". Open a SSH
+Before you continue, I recommend to follow section [Setup SSH Keys](#sec:SetupSShKeys) and
+[Setup and install Vs Code](#sec:SetupVsCode). Open a SSH
 connection with Vs Code to AzureUbuntu. Open on the left panel of Vs
 Code the remote explorer, right click \"AzureUbuntu\" and select
 \"Connect in current window\". If no new Terminal opens, select
@@ -319,8 +312,7 @@ to establish a connection:
 ```
 
 Now you can setup the SSH access to your raspberry through Azure with a
-proxy, see section [10.2](#sec:SetupVsCode){reference-type="ref"
-reference="sec:SetupVsCode"}.
+proxy, see section [Setup and install Vs Code](#sec:SetupVsCode).
 
 # Setup Nextcloud
 
@@ -365,7 +357,7 @@ To automount your HDD at each boot , get the UUID of your device with:
 
 It should look similar to:
 
-![image](images/BlkId.png)
+![image](https://raw.githubusercontent.com/janschmid/NextcloudSetupTutorial/master/doc/images/BlkId.PNG)
 
 Adjust your fstab
 
@@ -375,7 +367,7 @@ Adjust your fstab
 
 It should look similar to:
 
-![image](images/fstab.png)
+![image](https://raw.githubusercontent.com/janschmid/NextcloudSetupTutorial/master/doc/images/Fstab.PNG )
 
 In case you run into issues, have a look
 [here](https://www.linuxbabe.com/desktop-linux/how-to-automount-file-systems-on-linux).
@@ -503,7 +495,7 @@ password, since the website will be accessible through the web later.
 Set as User and Database nextcloud. The password for your database is
 the previously defined postgresql password.
 
-![image](images/NextcloudSetup.png)
+![image](https://raw.githubusercontent.com/janschmid/NextcloudSetupTutorial/master/doc/images/NextcloudSetup.PNG)
 
 #### Setup Memory Cache
 
@@ -732,7 +724,7 @@ set client_max_body_size = 128G;\"
 This section is optional, but in my opinion it's worth spending some
 minutes to setup the remote access on your local machine.
 
-## Setup SSH Keys {#sec:SetupSShKeys}
+## Setup SSH Keys
 
 This section describes how connect to your raspberry pi without a
 password promt. Open a terminal on your development machine
@@ -749,7 +741,7 @@ password promt. Open a terminal on your development machine
 It's important that the key get copied to the file \"authorized_keys\",
 if not it will not work.
 
-## Setup and install Vs Code {#sec:SetupVsCode}
+## Setup and install Vs Code
 
 -   Windows
 
@@ -789,9 +781,7 @@ Let's have a look what's happening here:
 -   IdentityFile
 
     -   Your private key which is required to connect to your SBC, you
-        got in in the section
-        [10.1](#sec:SetupSShKeys){reference-type="ref"
-        reference="sec:SetupSShKeys"}
+        got in in the section [Setup SSH Keys](#sec:SetupSShKeys)
 
 -   AzureUbuntu
 
