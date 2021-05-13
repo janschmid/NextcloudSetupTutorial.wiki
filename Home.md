@@ -40,13 +40,13 @@ accessible from everywhere in the world with a public URL.
         -   [Setup PostgreSQL user and
             database](#setup-postgresql-user-and-database)
         -   [Setup Nextcloud](#setup-nextcloud-1)
--   [Setup reverse proxy](#setup-reverse-proxy)
+    -   [Setup reverse proxy](#setup-reverse-proxy)
 -   [Recommended development
     environment](#recommended-development-environment)
     -   [Setup SSH Keys](#setup-ssh-keys)
     -   [Setup and install Vs Code](#setup-and-install-vs-code)
-    -   [Direct connection to device](#direct-connection-to-device)
-    -   [Connection via proxy](#connection-via-proxy)
+        -   [Direct connection to device](#direct-connection-to-device)
+        -   [Connection via proxy](#connection-via-proxy)
 
 # Required hardware
 
@@ -613,7 +613,7 @@ restart nginx
         sudo systemctl restart nginx
 ```
 
-# Setup reverse proxy
+## Setup reverse proxy
 
 Install nginx and certbot
 
@@ -760,7 +760,7 @@ if not it will not work.
 -   Install the [Remote
     extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.vscode-remote-extensionpack)
 
-## Direct connection to device
+### Direct connection to device
 
 -   Open Vs Code and select the \"Remote explorer\" on the left
 
@@ -798,7 +798,7 @@ Let's have a look what's happening here:
     -   This is your local address of the Raspberry, you can access it
         when you are in your local network
 
-## Connection via proxy
+### Connection via proxy
 
 This allows you to connect to your SBC outside from the local network
 
