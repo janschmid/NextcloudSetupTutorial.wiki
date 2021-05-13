@@ -1,3 +1,15 @@
+# Introduction
+
+This guide describes how to setup a Nextcloud server from scratch on a
+SBC (Single board computer). Even my setup is based on Ubuntu 18 with a
+[RockPi4](https://rockpi.org/rockpi4), this tutorial will also describe
+the equivilative on a Raspberry Pi, since it is far more common. To follow this guide, no previous knowledge is required, but it will be
+helpful. 
+
+This tutorial will guide you from flashing your SBC until your
+Nextcloud server is ready to use, with an encrypted communication and
+accessible from everywhere in the world with a public URL. 
+
 # Table of contents
 
 -   [Introduction](#introduction)
@@ -35,19 +47,6 @@
     -   [Setup and install Vs Code](#setup-and-install-vs-code)
     -   [Direct connection to device](#direct-connection-to-device)
     -   [Connection via proxy](#connection-via-proxy)
-
-# Introduction
-
-This guide describes how to setup a Nextcloud server from scratch on a
-SBC (Single board computer). Even my setup is based on Ubuntu 18 with a
-[RockPi4](https://rockpi.org/rockpi4), this tutorial will also describe
-the equivilative on a Raspberry Pi, since it is far more common. To
-follow this guide, no previous knowledge is required, but it will be
-helpful. This tutorial will guide you from flashing your SBC until your
-Nextcloud server is ready to use, with an encrypted communication and
-accessible from everywhere in the world with a public URL. The last
-section [Setup and install Vs Code](#sec:SetupVsCode) describes my personal preferred SSH setup,
-which makes it easy to quickly access and maintain the devices.
 
 # Required hardware
 
@@ -175,7 +174,7 @@ Change your password with:
 
 ### Recommended: setup ssh key
 
-See section [Setup SSH Keys](#sec:SetupSShKeys)
+See section [Setup SSH Keys](#sec:setup-ssh-keys)
 
 # Setup proxy
 
@@ -218,7 +217,7 @@ sign in to the [azure portal](https://portal.azure.com).
 
     -   Select inbound ports: Select SSH(22), HTTPS, HTTP
 
-    -   press \"next\"
+    -   Press \"next\"
 
 -   Tab: \"Create a virtual machine - Disk\"
 
@@ -238,8 +237,9 @@ sign in to the [azure portal](https://portal.azure.com).
     -   Windows: C:/Users/UserName/.ssh
 
 Go back to \"All resources\" -\> Virtual machine -\> Networking -\>
-Inbound port rules -\> Add inbound port rules Set the settings as shown
-in the figure:
+Inbound port rules -\> Add inbound port rules.
+
+Set the settings as shown in the figure:
 
 ![image](https://raw.githubusercontent.com/janschmid/NextcloudSetupTutorial/master/doc/images/PiVPNInboundRule.PNG)
 
@@ -257,12 +257,14 @@ provides a static IP address, no further steps are required.
 
 ## Server
 
-Before you continue, I recommend to follow section [Setup SSH Keys](#sec:SetupSShKeys) and
-[Setup and install Vs Code](#sec:SetupVsCode). Open a SSH
+Before you continue, I recommend to follow section [Setup and install Vs Code](#setup-and-install-vs-code) and
+[Direct connection to device](#direct-connection-to-device). Open a SSH
 connection with Vs Code to AzureUbuntu. Open on the left panel of Vs
 Code the remote explorer, right click \"AzureUbuntu\" and select
 \"Connect in current window\". If no new Terminal opens, select
-\"Terminal-\> New Terminal\". Congratulations, you have now a connection
+\"Terminal-\> New Terminal\". 
+
+Congratulations, you have now a connection
 to your Ms Azure server. Before we start, you should update the system,
 enter following in your Vs Code terminal:
 
@@ -275,7 +277,7 @@ way to set it up. It works for Raspbian and Ubuntu. Enter following in
 your Vs Code terminal:
 
 ``` {.sh}
-         curl -L https://install.pivpn.io | {sh} 
+         curl -L https://install.pivpn.io | bash
 ```
 
 Follow the installation instructions. You can navigate with \"Tab\".
@@ -284,7 +286,7 @@ previously created DNS entry.
 
 ### Create client profile
 
-Connect with Vs Code to Azure.
+Connect with Vs Code to Azure. Create a new client certificate with:
 
 ``` {.sh}
         pivpn -a -nopass
@@ -312,7 +314,7 @@ to establish a connection:
 ```
 
 Now you can setup the SSH access to your raspberry through Azure with a
-proxy, see section [Setup and install Vs Code](#sec:SetupVsCode).
+proxy, see section [Connection via proxy](#connection-via-proxy).
 
 # Setup Nextcloud
 
@@ -492,7 +494,7 @@ Replace \"myDomain\" with your domain. It should be similar to
 Type the URL from your SBC in your browser. **Don't use your
 administrator user name or password as login data**. Choose a save
 password, since the website will be accessible through the web later.
-Set as User and Database nextcloud. The password for your database is
+Set as "User" and "Database" nextcloud. The password for your database is
 the previously defined postgresql password.
 
 ![image](https://raw.githubusercontent.com/janschmid/NextcloudSetupTutorial/master/doc/images/NextcloudSetup.PNG)
@@ -528,7 +530,7 @@ removing the semicolon in front of the line:
         ;env[TEMP] = /tmp
 ```
 
-Save the file with \"Ctrl+x\" Open
+Save the file with \"Ctrl+x\". Open
 
 ``` {.sh}
         sudo nano /etc/php/7.3/fpm/php.ini
